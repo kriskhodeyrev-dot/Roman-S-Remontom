@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Роман с Ремонтом | Профессиональный ремонт помещений</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #A89B9D; /* Серо-коричневый акцент */
+            --primary-light: #F5F3F2; /* Светлый платиновый */
+            --secondary-color: #D6C7B9; /* Теплый бежевый */
+            --accent-color: #C1B4A8; /* Нейтральный серо-бежевый */
+            --text-dark: #5D5D5D; /* Темно-серый */
+            --text-light: #8A7F80; /* Светло-серый */
+            --background: #FDF4E3; /* Кремовый фон */
+            --section-bg: #F8F2E9; /* Светло-кремовый */
+            --card-bg: #FFFFFF; /* Белый для карточек */
+            --header-bg: #E5E4E2; /* Платиновый для хедера */
+            --shadow: 0 5px 15px rgba(168, 155, 157, 0.08);
+            --border-radius: 12px;
+        }
+        
+        /* Отключаем авто-темы */
+        html {
+            color-scheme: light only;
+        }
+        
+        body {
+            font-family: 'Roboto', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--background);
+            -webkit-text-size-adjust: 100%;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: var(--header-bg); /* Платиновый */
+            box-shadow: 0 2px 10px rgba(168, 155, 157, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(229, 228, 226, 0.3);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            font-size: 28px;
+            color: var(--primary-color);
+        }
+        
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: 0.5px;
+        }
+        
+        .logo-subtext {
+            font-size: 11px;
+            color: var(--text-light);
+            letter-spacing: 0.3px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+            font-size: 16px;
+        }
+        
+        nav a:hover {
+            color: var(--primary-color);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: width 0.3s;
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        .contact-header {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+        
+        .phone {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(253, 244, 227, 0.92), rgba(253, 244, 227, 0.92)), 
+                        url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 120px 0;
+            text-align: center;
+            background-attachment: fixed;
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            margin-bottom: 25px;
+            color: var(--text-dark);
+            line-height: 1.2;
+        }
+        
+        .hero h1 span {
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            color: var(--text-light);
+            font-weight: 300;
+        }
+        
+        /* Gallery Carousel */
+        .gallery-section {
+            padding: 80px 0;
+            background-color: var(--section-bg); /* Светло-кремовый */
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .section-title p {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 18px;
+        }
+        
+        .carousel-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            background-color: var(--card-bg);
+        }
+        
+        .carousel {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .carousel-slide {
+            min-width: 100%;
+            position: relative;
+        }
+        
+        .carousel-slide img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .slide-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(168, 155, 157, 0.85); /* Полупрозрачный серо-коричневый */
+            color: white;
+            padding: 15px 20px;
+        }
+        
+        .slide-caption h3 {
+            margin-bottom: 5px;
+            font-size: 20px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+        
+        .slide-caption p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 10;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .carousel-btn:hover {
+            background: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        .carousel-btn.prev {
+            left: 15px;
+        }
+        
+        .carousel-btn.next {
+            right: 15px;
+        }
+        
+        .carousel-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--primary-light);
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        
+        .indicator.active {
+            background-color: var(--primary-color);
+            transform: scale(1.2);
+        }
+        
+        /* Services Section */
+        .services-section {
+            padding: 80px 0;
+            background-color: var(--background); /* Кремовый */
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .service-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid var(--primary-light);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(168, 155, 157, 0.12);
+        }
+        
+        .service-icon {
+            font-size: 38px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            height: 70px;
+            width: 70px;
+            background-color: var(--primary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+        
+        .service-card p {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+        
+        /* Advantages Section */
+        .advantages-section {
+            padding: 80px 0;
+            background-color: var(--section-bg); /* Светло-кремовый */
+            background: linear-gradient(rgba(248, 242, 233, 0.95), rgba(248, 242, 233, 0.95)), 
+                        url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .advantage-card {
+            text-align: center;
+            padding: 30px 25px;
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--primary-light);
+        }
+        
+        .advantage-icon {
+            width: 70px;
+            height: 70px;
+            background-color: var(--primary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 28px;
+            color: var(--primary-color);
+        }
+        
+        .advantage-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+        
+        .advantage-card p {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+        
+        /* Contacts Section */
+        .contacts-section {
+            padding: 80px 0;
+            background-color: var(--background); /* Кремовый */
+        }
+        
+        .contacts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            align-items: start;
+        }
+        
+        .contact-info {
+            padding: 20px 0;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 20px;
+            color: var(--primary-color);
+            flex-shrink: 0;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            font-size: 20px;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .social-link:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(168, 155, 157, 0.15);
+        }
+        
+        .social-link.vk {
+            background-color: #6687B8;
+        }
+        
+        .social-link.telegram {
+            background-color: #2AABEE;
+        }
+        
+        .social-link.whatsapp {
+            background-color: #25D366;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--header-bg); /* Платиновый */
+            color: var(--text-dark);
+            padding: 50px 0 20px;
+            border-top: 1px solid rgba(229, 228, 226, 0.5);
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-column a {
+            color: var(--text-dark);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: var(--primary-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(168, 155, 157, 0.2);
+            color: var(--text-light);
+            font-size: 14px;
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--primary-color);
+            cursor: pointer;
+            z-index: 1001;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 42px;
+            }
+            
+            .carousel-slide img {
+                height: 450px;
+            }
+            
+            .section-title h2 {
+                font-size: 32px;
+            }
+            
+            .hero {
+                background-attachment: scroll;
+            }
+            
+            .advantages-section {
+                background-attachment: scroll;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-wrap: wrap;
+                padding: 10px 0;
+            }
+            
+            nav {
+                order: 3;
+                width: 100%;
+                margin-top: 15px;
+                display: none;
+                background-color: var(--card-bg);
+                padding: 20px;
+                border-radius: var(--border-radius);
+                box-shadow: var(--shadow);
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav a {
+                display: block;
+                padding: 10px 0;
+                font-size: 18px;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                order: 2;
+            }
+            
+            .contact-header {
+                order: 1;
+                margin-left: auto;
+                margin-right: 15px;
+            }
+            
+            .hero {
+                padding: 80px 0;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+                padding: 0 10px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+                padding: 0 15px;
+            }
+            
+            .carousel-slide img {
+                height: 350px;
+            }
+            
+            .slide-caption {
+                padding: 12px 15px;
+                background: rgba(168, 155, 157, 0.9);
+            }
+            
+            .slide-caption h3 {
+                font-size: 18px;
+                margin-bottom: 3px;
+            }
+            
+            .slide-caption p {
+                font-size: 13px;
+            }
+            
+            .carousel-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+            
+            .section-title h2 {
+                font-size: 28px;
+                padding: 0 10px;
+            }
+            
+            .section-title p {
+                padding: 0 15px;
+            }
+            
+            .service-card, .advantage-card {
+                padding: 25px 20px;
+            }
+            
+            .service-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 32px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .carousel-slide img {
+                height: 280px;
+            }
+            
+            .slide-caption h3 {
+                font-size: 16px;
+            }
+            
+            .slide-caption p {
+                font-size: 12px;
+            }
+            
+            .carousel-btn {
+                width: 35px;
+                height: 35px;
+                font-size: 14px;
+            }
+            
+            .carousel-btn.prev {
+                left: 10px;
+            }
+            
+            .carousel-btn.next {
+                right: 10px;
+            }
+            
+            .services-grid, .advantages-grid {
+                gap: 20px;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+            
+            .contact-item {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            
+            .contact-icon {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .footer-container {
+                gap: 30px;
+            }
+            
+            .footer-column {
+                text-align: center;
+            }
+            
+            .footer-column ul li {
+                justify-content: center;
+            }
+            
+            .logo-text {
+                font-size: 22px;
+            }
+            
+            .phone {
+                font-size: 16px;
+            }
+        }
+        
+        @media (max-width: 400px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+            
+            .carousel-slide img {
+                height: 250px;
+            }
+            
+            .slide-caption {
+                padding: 10px 12px;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Фикс для маленьких экранов */
+        @media (max-width: 320px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .hero h1 {
+                font-size: 26px;
+            }
+            
+            .carousel-slide img {
+                height: 220px;
+            }
+        }
+        
+        /* Анимация появления элементов */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <div>
+                    <div class="logo-text">Роман с Ремонтом</div>
+                    <div class="logo-subtext">Профессиональный ремонт помещений</div>
+                </div>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#hero">Главная</a></li>
+                    <li><a href="#gallery">Наши работы</a></li>
+                    <li><a href="#services">Услуги</a></li>
+                    <li><a href="#advantages">Преимущества</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </nav>
+            
+            <div class="contact-header">
+                <div class="phone">+7 (988) 337-59-94</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <h1>Ремонт помещений <span>под ключ</span> с гарантией качества</h1>
+            <p>Профессиональный ремонт квартир, офисов и коммерческих помещений. От черновой отделки до сдачи готового объекта. Работаем быстро, качественно и в срок.</p>
+        </div>
+    </section>
+
+    <!-- Gallery Carousel -->
+    <section class="gallery-section" id="gallery">
+        <div class="container">
+            <div class="section-title">
+                <h2>Наши завершенные проекты</h2>
+                <p>Посмотрите примеры наших работ. Более 100 успешно сданных объектов.</p>
+            </div>
+            
+            <div class="carousel-container">
+                <div class="carousel" id="carousel">
+                    <!-- Slide 1: Ремонт квартиры -->
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Ремонт квартиры">
+                        <div class="slide-caption">
+                            <h3>Капитальный ремонт квартиры</h3>
+                            <p>Площадь: 65 м² | Срок выполнения: 45 дней</p>
+                        </div>
+                    </div>
+                    <!-- Slide 2: Санузел -->
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Современный санузел">
+                        <div class="slide-caption">
+                            <h3>Современный санузел с отделкой</h3>
+                            <p>Площадь: 15 м² | Срок выполнения: 21 день</p>
+                        </div>
+                    </div>
+                    <!-- Slide 3: Кухня -->
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1556912167-f556f1f39fdf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Кухня после ремонта">
+                        <div class="slide-caption">
+                            <h3>Кухня после евроремонта</h3>
+                            <p>Площадь: 18 м² | Срок выполнения: 25 дней</p>
+                        </div>
+                    </div>
+                    <!-- Slide 4: Гостиная -->
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Гостиная после ремонта">
+                        <div class="slide-caption">
+                            <h3>Гостиная в скандинавском стиле</h3>
+                            <p>Площадь: 30 м² | Срок выполнения: 28 дней</p>
+                        </div>
+                    </div>
+                    <!-- Slide 5: Офис -->
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80" alt="Офис после ремонта">
+                        <div class="slide-caption">
+                            <h3>Офисное помещение open space</h3>
+                            <p>Площадь: 120 м² | Срок выполнения: 60 дней</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="carousel-btn prev" id="prevBtn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="carousel-btn next" id="nextBtn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                
+                <div class="carousel-indicators" id="indicators">
+                    <!-- Indicators will be generated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Наши услуги</h2>
+                <p>Полный комплекс услуг по ремонту и отделке помещений любой сложности</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-paint-roller"></i>
+                    </div>
+                    <h3>Косметический ремонт</h3>
+                    <p>Обновление интерьера без изменения планировки. Покраска стен, замена напольных покрытий, обоев, сантехники.</p>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-hammer"></i>
+                    </div>
+                    <h3>Капитальный ремонт</h3>
+                    <p>Полная замена всех инженерных систем, выравнивание стен и полов, замена окон и дверей, обновление всей отделки.</p>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3>Ремонт офисов</h3>
+                    <p>Комплексный ремонт офисных помещений с учетом функциональных требований и современных стандартов.</p>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Евроремонт</h3>
+                    <p>Использование современных материалов и технологий, продуманная планировка, высококачественная отделка.</p>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-hard-hat"></i>
+                    </div>
+                    <h3>Ремонт в новостройке</h3>
+                    <p>От черновой отделки до полной сдачи под ключ в новых домах. Учитываем все особенности новостроек.</p>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-bath"></i>
+                    </div>
+                    <h3>Сантехнические работы</h3>
+                    <p>Установка и замена сантехники, разводка труб, монтаж систем водоснабжения и канализации.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advantages Section -->
+    <section class="advantages-section" id="advantages">
+        <div class="container">
+            <div class="section-title">
+                <h2>Почему выбирают нас</h2>
+                <p>Наши преимущества, которые обеспечивают качество и надежность</p>
+            </div>
+            
+            <div class="advantages-grid">
+                <div class="advantage-card fade-in">
+                    <div class="advantage-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>Соблюдение сроков</h3>
+                    <p>Строгое соблюдение оговоренных сроков. Четкое планирование работ на каждом этапе.</p>
+                </div>
+                
+                <div class="advantage-card fade-in">
+                    <div class="advantage-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3>Гарантия 3 года</h3>
+                    <p>Предоставляем гарантию 3 года на все виды работ. Быстро устраняем любые недостатки.</p>
+                </div>
+                
+                <div class="advantage-card fade-in">
+                    <div class="advantage-icon">
+                        <i class="fas fa-ruble-sign"></i>
+                    </div>
+                    <h3>Фиксированная цена</h3>
+                    <p>Цена фиксируется в договоре и не меняется в процессе работы. Никаких скрытых платежей.</p>
+                </div>
+                
+                <div class="advantage-card fade-in">
+                    <div class="advantage-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Опытные специалисты</h3>
+                    <p>В нашей команде только квалифицированные специалисты с опытом работы от 5 лет.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacts Section -->
+    <section class="contacts-section" id="contacts">
+        <div class="container">
+            <div class="section-title">
+                <h2>Контакты</h2>
+                <p>Свяжитесь с нами удобным для вас способом</p>
+            </div>
+            
+            <div class="contacts-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h3>Мы находимся</h3>
+                            <p>Г. Новороссийск</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div>
+                            <h3>Телефоны</h3>
+                            <p>+7 (988) 337-59-94</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h3>Email</h3>
+                            <p>krisspres13kh@gmail.com</p>
+                            <p>kriskhodeyrev@gmail.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <h3>Режим работы</h3>
+                            <p>Пн-Пт: 9:00 - 20:00</p>
+                            <p>Сб-Вс: 10:00 - 18:00</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-share-alt"></i>
+                        </div>
+                        <div>
+                            <h3>Соцсети</h3>
+                            <p>Свяжитесь с нами удобным способом</p>
+                            <div class="social-links">
+                                <a href="https://vk.com/roman_c_remontom" target="_blank" class="social-link vk">
+                                    <i class="fab fa-vk"></i>
+                                </a>
+                                <a href="https://t.me/krissama" target="_blank" class="social-link telegram">
+                                    <i class="fab fa-telegram"></i>
+                                </a>
+                                <a href="https://wa.me/79883375994" target="_blank" class="social-link whatsapp">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="map-placeholder fade-in">
+                    <div style="background-color: var(--card-bg); border-radius: var(--border-radius); padding: 40px; text-align: center; height: 100%; display: flex; flex-direction: column; justify-content: center; border: 1px solid var(--primary-light); box-shadow: var(--shadow);">
+                        <div style="font-size: 60px; color: var(--primary-color); margin-bottom: 20px;">
+                            <i class="fas fa-map-marked-alt"></i>
+                        </div>
+                        <h3 style="font-family: 'Playfair Display', serif; color: var(--text-dark); margin-bottom: 15px; font-weight: 600;">Работаем по всему Новороссийску</h3>
+                        <p style="color: var(--text-light);">Выезжаем на объект для оценки работ в удобное для вас время</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h3>Роман с Ремонтом</h3>
+                    <p style="color: var(--text-light); line-height: 1.7;">Профессиональный ремонт помещений любой сложности. Более 100 успешных проектов.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Услуги</h3>
+                    <ul>
+                        <li><a href="#services">Косметический ремонт</a></li>
+                        <li><a href="#services">Капитальный ремонт</a></li>
+                        <li><a href="#services">Ремонт офисов</a></li>
+                        <li><a href="#services">Евроремонт</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li><i class="fas fa-phone" style="color: var(--primary-color);"></i> +7 (988) 337-59-94</li>
+                        <li><i class="fas fa-envelope" style="color: var(--primary-color);"></i> krisspres13kh@gmail.com</li>
+                        <li><i class="fas fa-map-marker-alt" style="color: var(--primary-color);"></i> Г. Новороссийск</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Соцсети</h3>
+                    <ul>
+                        <li><a href="https://vk.com/roman_c_remontom" target="_blank"><i class="fab fa-vk"></i> ВКонтакте</a></li>
+                        <li><a href="https://t.me/krissama" target="_blank"><i class="fab fa-telegram"></i> Telegram</a></li>
+                        <li><a href="https://wa.me/79883375994" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2024 Роман с Ремонтом. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mainNav = document.getElementById('mainNav');
+            
+            if (mobileMenuBtn && mainNav) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mainNav.classList.toggle('active');
+                    mobileMenuBtn.innerHTML = mainNav.classList.contains('active') 
+                        ? '<i class="fas fa-times"></i>' 
+                        : '<i class="fas fa-bars"></i>';
+                });
+            }
+            
+            // Close mobile menu when clicking on a link
+            document.querySelectorAll('nav a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (mainNav) {
+                        mainNav.classList.remove('active');
+                        if (mobileMenuBtn) {
+                            mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                        }
+                    }
+                });
+            });
+            
+            // Carousel functionality
+            const carousel = document.getElementById('carousel');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const indicatorsContainer = document.getElementById('indicators');
+            
+            if (carousel && indicatorsContainer) {
+                let currentSlide = 0;
+                const totalSlides = document.querySelectorAll('.carousel-slide').length;
+                
+                // Create indicators
+                for (let i = 0; i < totalSlides; i++) {
+                    const indicator = document.createElement('div');
+                    indicator.classList.add('indicator');
+                    if (i === 0) indicator.classList.add('active');
+                    indicator.addEventListener('click', () => goToSlide(i));
+                    indicatorsContainer.appendChild(indicator);
+                }
+                
+                const indicators = document.querySelectorAll('.indicator');
+                
+                // Update carousel position
+                function updateCarousel() {
+                    carousel.style.transform = `translateX(-${currentSlide * 100}%)`;
+                    
+                    // Update indicators
+                    indicators.forEach((indicator, index) => {
+                        indicator.classList.toggle('active', index === currentSlide);
+                    });
+                }
+                
+                // Go to specific slide
+                function goToSlide(slideIndex) {
+                    currentSlide = slideIndex;
+                    updateCarousel();
+                }
+                
+                // Next slide
+                function nextSlide() {
+                    currentSlide = (currentSlide + 1) % totalSlides;
+                    updateCarousel();
+                }
+                
+                // Previous slide
+                function prevSlide() {
+                    currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+                    updateCarousel();
+                }
+                
+                // Event listeners for buttons
+                if (prevBtn) prevBtn.addEventListener('click', prevSlide);
+                if (nextBtn) nextBtn.addEventListener('click', nextSlide);
+                
+                // Auto slide every 5 seconds
+                let slideInterval = setInterval(nextSlide, 5000);
+                
+                // Pause auto-slide on hover
+                const carouselContainer = document.querySelector('.carousel-container');
+                if (carouselContainer) {
+                    carouselContainer.addEventListener('mouseenter', () => {
+                        clearInterval(slideInterval);
+                    });
+                    
+                    carouselContainer.addEventListener('mouseleave', () => {
+                        slideInterval = setInterval(nextSlide, 5000);
+                    });
+                }
+                
+                // Инициализация карусели
+                updateCarousel();
+            }
+            
+            // Плавная прокрутка для навигационных ссылок
+            document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+            
+            // Анимация появления элементов при скролле
+            function checkScroll() {
+                const elements = document.querySelectorAll('.fade-in');
+                
+                elements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const windowHeight = window.innerHeight;
+                    
+                    if (elementTop < windowHeight - 100) {
+                        element.classList.add('visible');
+                    }
+                });
+            }
+            
+            window.addEventListener('scroll', checkScroll);
+            window.addEventListener('load', checkScroll);
+            
+            // Проверяем DOM при загрузке
+            checkScroll();
+            
+            // Отключаем автоматическую тему телефона
+            const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+            if (!metaThemeColor) {
+                const meta = document.createElement('meta');
+                meta.name = 'theme-color';
+                meta.content = '#FDF4E3'; // Кремовый цвет фона
+                document.head.appendChild(meta);
+            }
+            
+            // Добавляем meta-тег для отключения автоматической темы
+            const metaColorScheme = document.createElement('meta');
+            metaColorScheme.name = 'color-scheme';
+            metaColorScheme.content = 'light';
+            document.head.appendChild(metaColorScheme);
+        });
+    </script>
+</body>
+</html>
